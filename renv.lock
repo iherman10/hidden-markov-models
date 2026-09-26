@@ -2734,6 +2734,35 @@
       "NeedsCompilation": "no",
       "Repository": "CRAN"
     },
+    "portfolioCharts": {
+      "Package": "portfolioCharts",
+      "Version": "0.1.0",
+      "Source": "Local",
+      "Title": "Consistent Chart Style for Isaac Herman's Portfolio",
+      "Authors@R": "person(\"Isaac\", \"Herman\", email = \"iherman10@gmail.com\", role = c(\"aut\", \"cre\"))",
+      "Description": "A ggplot2 theme, palettes, and export helpers that match the portfolio site and the companion Python package. Design tokens are shared via tokens.json.",
+      "License": "MIT + file LICENSE",
+      "Encoding": "UTF-8",
+      "Depends": [
+        "R (>= 4.3)"
+      ],
+      "Imports": [
+        "ggplot2 (>= 4.0.0)",
+        "jsonlite",
+        "ragg",
+        "rlang",
+        "scales",
+        "systemfonts"
+      ],
+      "Suggests": [
+        "svglite",
+        "knitr"
+      ],
+      "Author": "Isaac Herman [aut, cre]",
+      "Maintainer": "Isaac Herman <iherman10@gmail.com>",
+      "RemoteType": "local",
+      "RemoteUrl": "~/code/portfolio-charts/r"
+    },
     "posterior": {
       "Package": "posterior",
       "Version": "1.7.0",
