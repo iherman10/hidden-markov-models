@@ -971,7 +971,7 @@ knitr::kable(
 
 ## Visualizations
 
-The plot below pairs observed fastball velocity (top row) with the posterior $P(\text{Hot})$ for each pitch (bottom row), one column per game. The three games are chosen to span the within-game $\text{sd}(P(\text{Hot}))$ distribution (minimum, median, and maximum) so reading left-to-right tours the full range of HMM behavior, from starts where the model is entirely confident to starts where it is actively switching states. Reading each column *vertically* is the central diagnostic: a pitch near $\hat\mu_{\text{Hot}}$ should line up with a point near 1 directly below it, and a pitch near $\hat\mu_{\text{Baseline}}$ with a point near 0.
+The plot below pairs observed fastball velocity (top row) with the posterior $P(\text{Hot})$ for each pitch (bottom row), one column per game. The three games are chosen to span the within-game $\text{sd}(P(\text{Hot}))$ distribution (minimum, median, and maximum) and are shown in chronological order. Here that also means reading left-to-right tours the full range of HMM behavior, from a start where the model is actively switching states to one where it is almost entirely confident. Reading each column *vertically* is the central diagnostic: a pitch near $\hat\mu_{\text{Hot}}$ should line up with a point near 1 directly below it, and a pitch near $\hat\mu_{\text{Baseline}}$ with a point near 0.
 
 **How this lines up with reality:** Cole's 2024 was cut in half by an elbow injury that sidelined him through mid-June, which is why "game 2" in this plot is already June 25 and "game 9" lands on August 10. The two starts bracket his comeback arc. Game 2 was his second outing back, a Subway Series loss in which he struggled and next-day coverage ran with headlines like *"Gerrit Cole's Subway Series clobbering comes with stark velocity concerns"* (Joyce, *NY Post*, 2024-06-25). Game 9 was the opposite: six scoreless innings and a season-high ten strikeouts against Texas, widely reported as a return to ace form. The HMM never saw a box score or a headline, it only saw release speeds, but the pitch-level posterior on these two starts already encodes what the writers were saying at the time, which is a useful sanity check that the latent "Hot" state is picking up something real.
 
@@ -995,7 +995,8 @@ games_to_show <- posterior_states |>
     filter(n_pitches >= 30) |>
     arrange(sd_p) |>
     slice(c(1, ceiling(n() / 2), n())) |>
-    pull(game_number)
+    pull(game_number) |>
+    sort() # show the panels in chronological order
 
 # Long format: two rows per pitch (velocity + P(Hot)).
 plot_df <- posterior_states |>
@@ -1023,11 +1024,12 @@ ref_lines <- tibble(
     y = c(mu_baseline_hat, mu_hot_hat, 0.5)
 )
 
-# Direct labels for the two state-mean lines, in the rightmost game's panel
+# Direct labels for the two state-mean lines, in the first game's panel
+# (the shortest start, so there is room to the right of the points)
 ref_labels <- ref_lines |>
     filter(metric == "Velocity (mph)") |>
     mutate(
-        game_number = factor(tail(games_to_show, 1), levels = games_to_show),
+        game_number = factor(head(games_to_show, 1), levels = games_to_show),
         label = c("Baseline", "Hot"),
         x = max(plot_df$pitch_number)
     )
